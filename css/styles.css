@@ -553,7 +553,8 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
   flex: none; width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center; background: var(--amber); color: var(--espresso);
 }
-.footer-help-icon svg { width: 26px; height: 26px; }
+.footer-help-icon { width: 60px; height: 60px; overflow: hidden; }
+.footer-help-icon video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
 .footer-help-text { flex: 1 1 320px; min-width: 0; }
 .site-footer .footer-help h2 {
   margin: 0 0 2px; color: var(--cream); font-family: "Cormorant Garamond", Georgia, serif;
