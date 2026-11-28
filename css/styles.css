@@ -283,7 +283,7 @@ html { scroll-padding-top: 120px; }       /* in-page links land below the sticky
 
 .cat-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .cat-photo {
-  aspect-ratio: 5 / 4;   /* tall enough for the close-up photos to show whole faces */ display: grid; place-items: center;
+  aspect-ratio: 4 / 5;   /* portrait: the cat photos are tall, full-body shots */ display: grid; place-items: center;
   background: linear-gradient(135deg, var(--amber-soft), var(--bg));
 }
 .cat-photo { position: relative; z-index: 1; box-shadow: 0 6px 12px -6px rgba(43, 36, 32, 0.35); }
@@ -291,7 +291,7 @@ html { scroll-padding-top: 120px; }       /* in-page links land below the sticky
 /* real photos fill the frame without stretching it (square photos would otherwise force a square frame) */
 .cat-photo { overflow: hidden; }
 .cat-photo img:not(.placeholder) { position: absolute; inset: 0; }
-.cat-photo-main { object-fit: contain !important; }            /* whole photo, no face cut off */
+.cat-photo-main { object-fit: cover !important; }
 .cat-photo-fill { object-fit: cover; filter: blur(18px) saturate(1.1); transform: scale(1.15); opacity: 0.85; }
 .cat-photo img.placeholder { width: 38%; height: auto; object-fit: contain; opacity: 0.4; }
 .cat-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -321,12 +321,12 @@ html { scroll-padding-top: 120px; }       /* in-page links land below the sticky
 .breadcrumb li + li::before { content: "›"; margin-right: 6px; }
 .breadcrumb a { color: var(--link); font-weight: 700; }
 .cat-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
-.cat-profile-photo { padding: 0; overflow: hidden; aspect-ratio: 1 / 1;   /* cat photos are square */ display: grid; place-items: center;
+.cat-profile-photo { padding: 0; overflow: hidden; aspect-ratio: 3 / 5;   /* tall, full-body cat photos */ display: grid; place-items: center;
   background: linear-gradient(135deg, var(--amber-soft), var(--bg)); }
 .cat-profile-photo img { width: 100%; height: 100%; object-fit: cover; }
 .cat-profile-photo { position: relative; }
 .cat-profile-photo .cat-photo-fill { display: none; }        /* square frame: photo fits exactly, no fill needed */
-.cat-profile-photo .cat-photo-main { position: absolute; inset: 0; }
+.cat-profile-photo .cat-photo-main { position: absolute; inset: 0; object-position: 50% 30% !important; }
 .cat-profile-photo img.placeholder { width: 46%; height: auto; opacity: 0.4; }
 .cat-profile-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .cat-profile-body h1 { margin: 0; color: var(--espresso); }
@@ -623,7 +623,7 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 /* all three cats in one row, each with a wide landscape photo on top */
 @media (min-width: 900px) {
   .cats-section #featured-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .cats-section .cat-photo { aspect-ratio: 5 / 4; }
+  .cats-section .cat-photo { aspect-ratio: 4 / 5; }
   .cats-section .cat-body { padding: 22px 26px 24px; }
   .cats-section .cat-body h3 { font-size: 1.6rem; }
 }
