@@ -590,7 +590,8 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 .footer-col a { display: inline-block; padding: 4px 0; color: var(--ink); text-decoration: none; font-weight: 600; }
 .footer-col a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .footer-contact li { display: flex; align-items: center; gap: 10px; color: var(--ink); }
-.footer-contact svg { width: 18px; height: 18px; flex: none; color: var(--amber-text); }
+.footer-ico { width: 34px; height: 34px; flex: none; overflow: hidden; }
+.footer-ico video { display: block; width: 100%; height: 100%; mix-blend-mode: multiply; transform: scale(1.35); }   /* white drops away on the gradient */
 .footer-contact span { padding: 4px 0; }
 
 .footer-bottom {
@@ -638,3 +639,19 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
   .site-header.is-stuck .brand img { width: 78px; }
   .site-header.is-stuck .nav-toggle { margin-top: 5px; }
 }
+
+/* ---------- Scroll-in animations (js/main.js adds .anim to <html>; without JS or with reduced
+   motion / paused animations everything simply shows) ---------- */
+.anim .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.anim .reveal.in { opacity: 1; transform: none; }
+/* adoption steps: number pops, then the text slides in */
+.anim .adopt-steps li { opacity: 0; transform: translateX(-16px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(var(--d, 0s) + 0.15s); }
+.anim .adopt-steps li::before { transform: scale(0); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--d, 0s); }
+.anim .adopt-steps.in li { opacity: 1; transform: none; }
+.anim .adopt-steps.in li::before { transform: scale(1); }
+/* cat cards: photo eases in on hover */
+.cat-photo-main { transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+.cat-card:hover .cat-photo-main { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .cat-card:hover .cat-photo-main { transform: none; } }
+.footer-contact li { min-width: 0; }
+.footer-contact a, .footer-contact span { min-width: 0; overflow-wrap: anywhere; }

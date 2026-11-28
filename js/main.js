@@ -355,4 +355,52 @@
         .finally(function () { button.disabled = false; });
     });
   }
+  // Scroll-in animations: staggered cat cards, adoption steps one by one, counting impact numbers.
+  // Skipped (everything shown as-is) for reduced motion, paused animations, or old browsers.
+  var calm = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+             document.documentElement.classList.contains("motion-paused") || !("IntersectionObserver" in window);
+  var countUp = function (el) {
+    var target = parseInt(el.getAttribute("data-count"), 10), start = null, dur = 1600;
+    var step = function (t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  // Impact numbers: screen readers get the real number; the visible digits count up
+  document.querySelectorAll(".impact .stat strong").forEach(function (el) {
+    var n = el.textContent.trim();
+    if (!/^\d+$/.test(n)) return;
+    el.setAttribute("aria-hidden", "true");
+    el.setAttribute("data-count", n);
+    var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = n + " ";
+    el.parentNode.insertBefore(sr, el);
+  });
+  if (!calm) {
+    document.documentElement.classList.add("anim");
+    // cat cards rise in one after another (they are rendered from js/cats.js above)
+    document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card").forEach(function (c, i) {
+      c.classList.add("reveal"); c.style.setProperty("--d", (i % 3) * 0.15 + "s");
+    });
+    document.querySelectorAll(".adopt-steps li").forEach(function (li, i) { li.style.setProperty("--d", i * 0.35 + "s"); });
+    document.querySelectorAll(".impact .stat strong[data-count]").forEach(function (el) { el.textContent = "0"; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el);
+        el.classList.add("in");
+        if (el.classList.contains("stats")) el.querySelectorAll("strong[data-count]").forEach(countUp);
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll(".reveal, .adopt-steps, .impact .stats").forEach(function (el) { io.observe(el); });
+    // if the visitor pauses animations mid-way, show everything at once
+    var finish = function () {
+      document.documentElement.classList.remove("anim");
+      document.querySelectorAll(".impact .stat strong[data-count]").forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+    };
+    if (motionButton) motionButton.addEventListener("click", function () { if (motionButton.dataset.paused === "true") finish(); });
+  }
+
 })();
