@@ -223,9 +223,10 @@
   }
   function catUrl(cat) { return "cat.html?c=" + encodeURIComponent(slugOf(cat)); }
   function catPhoto(cat) {
+    // The whole photo is shown (zoomed out, never cropped); a blurred copy fills the space beside it
     return cat.photo
-      ? '<img src="' + esc(cat.photo) + '" alt="' + esc(cat.photoAlt || ("Photo of " + cat.name)) + '"' +
-        (cat.photoPos ? ' style="object-position:' + esc(cat.photoPos) + '"' : "") + ' loading="lazy">'
+      ? '<img class="cat-photo-fill" src="' + esc(cat.photo) + '" alt="" aria-hidden="true" loading="lazy">' +
+        '<img class="cat-photo-main" src="' + esc(cat.photo) + '" alt="' + esc(cat.photoAlt || ("Photo of " + cat.name)) + '" loading="lazy">'
       : PLACEHOLDER;
   }
   function catTags(cat) {
