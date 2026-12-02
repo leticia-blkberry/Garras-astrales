@@ -29,7 +29,6 @@ Put photos in `assets/cats/` and set `photo: "assets/cats/luna.jpg"`. Set `featu
 - [ ] Email address (location set to "Operating in Southern California") (header/footer, `contact.html`)
 - [ ] Donations: set `DONATE_URL` in `js/main.js` to your payment page (PayPal, Stripe Payment Link, Givebutter…); the chosen amount is sent as `?amount=`. Also add the wishlist link in `get-involved.html`
 - [ ] Set the two email addresses at the top of `contact.php`
-- [ ] Local emergency vet resources (`contact.html`)
 
 ## Structure
 ```
