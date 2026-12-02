@@ -438,4 +438,47 @@
     refresh();
   }
 
+  var langButton = document.querySelector(".lang-toggle");
+  if (langButton) {
+    var readLang = function () {
+      var m = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/(\w+)/);
+      return m ? m[1] : "en";
+    };
+    var writeLang = function (lang) {
+      var host = location.hostname, past = "; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      document.cookie = "googtrans=" + past;
+      document.cookie = "googtrans=" + past + "; domain=" + host;
+      document.cookie = "googtrans=" + past + "; domain=." + host;
+      if (lang !== "en") document.cookie = "googtrans=/en/" + lang + "; path=/";
+    };
+    var current = readLang();
+    if (current === "es") {
+      document.documentElement.lang = "es";
+      var fixed = { "Home": "Inicio", "Adopt": "Adoptar", "Get Involved": "Participa", "Get involved": "Participa",
+        "About": "Nosotros", "About us": "Nosotros", "Contact": "Contacto", "Donate": "Donar", "Explore": "Explora",
+        "Get in touch": "Contáctanos", "Adoptable cats": "Gatos en adopción", "How adoption works": "Cómo funciona la adopción",
+        "Foster a cat": "Sé hogar temporal", "Volunteer": "Voluntariado", "Credits": "Créditos", "Contact us": "Contáctanos" };
+      document.querySelectorAll(".site-nav a, .site-footer a, .site-footer h2").forEach(function (el) {
+        var t = el.textContent.trim();
+        if (fixed[t] && el.children.length === 0) { el.textContent = fixed[t]; el.setAttribute("translate", "no"); }
+      });
+      langButton.textContent = "English";
+      langButton.setAttribute("lang", "en");
+      langButton.setAttribute("aria-label", "View this site in English");
+      var holder = document.createElement("div"); holder.id = "google_translate_element"; document.body.appendChild(holder);
+      window.gaTranslateInit = function () {
+        new google.translate.TranslateElement({ pageLanguage: "en", includedLanguages: "es", autoDisplay: false }, "google_translate_element");
+      };
+      var gs = document.createElement("script");
+      gs.src = "https://translate.google.com/translate_a/element.js?cb=gaTranslateInit";
+      document.body.appendChild(gs);
+    } else {
+      langButton.setAttribute("aria-label", "Ver este sitio en español");
+    }
+    langButton.addEventListener("click", function () {
+      writeLang(current === "es" ? "en" : "es");
+      location.reload();
+    });
+  }
+
 })();

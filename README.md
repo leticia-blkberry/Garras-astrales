@@ -112,3 +112,6 @@ Checked with axe-core 4.10 (no violations at desktop and phone width on every pa
 
 ## Mobile and screen sizes
 Checked on every page (including cat pages) at every width from 280px to 2000px in 20px steps, plus common phone and tablet sizes: no sideways scrolling, nothing sticking out, no text under 12px, headings never longer than two lines, and every button or link at least 24×24px. The phone menu opens and closes with the Menu button, closes with Escape (focus returns to the button) or a tap outside, and resets when the window is widened to desktop.
+
+## Spanish
+The "Español" button in the top bar switches the whole site to Spanish using Google's translator (loaded only after a visitor chooses Spanish; the choice is remembered across pages). Menu and footer labels use fixed Spanish wording in `js/main.js` (machine translation got some wrong, e.g. "Get Involved"). Email addresses, the Instagram handle and the logo are marked `translate="no"`. Machine translation is a convenience, not a substitute for a reviewed Spanish version.
