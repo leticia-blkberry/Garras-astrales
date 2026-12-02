@@ -689,10 +689,10 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 .donate-error { min-height: 1.4em; margin: 8px 0 0; font-weight: 700; color: var(--amber-soft); }
 .donate-form .btn-row { margin-top: 12px; }
 
-/* Donate to the cats: sleeping-cat photo under a dark espresso overlay
-   (0.8 keeps cream text above 4.5:1 even over the white bed) */
-.cta-band.donate-band {
+/* Donate to the cats: the sleeping-cat photo fills the whole section behind the dark donation box */
+.donate-section {
   background:
-    linear-gradient(180deg, rgba(43, 36, 32, 0.8), rgba(43, 36, 32, 0.86)),
+    linear-gradient(180deg, rgba(43, 36, 32, 0.35), rgba(43, 36, 32, 0.5)),
     var(--espresso) url("../assets/donate-banner.jpg") center 40% / cover no-repeat;
 }
+.donate-section .cta-band { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
