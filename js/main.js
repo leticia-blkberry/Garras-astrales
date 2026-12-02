@@ -360,11 +360,11 @@
   var calm = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
              document.documentElement.classList.contains("motion-paused") || !("IntersectionObserver" in window);
   var countUp = function (el) {
-    var target = parseInt(el.getAttribute("data-count"), 10), start = null, dur = 1600;
+    var target = parseInt(el.getAttribute("data-count"), 10), prefix = el.getAttribute("data-prefix") || "", start = null, dur = 1600;
     var step = function (t) {
       if (start === null) start = t;
       var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * e);
+      el.textContent = prefix + Math.round(target * e);
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -378,10 +378,20 @@
     var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = n + " ";
     el.parentNode.insertBefore(sr, el);
   });
+  // Donation amounts ($25, $75, $150): same treatment, counting up from $0
+  document.querySelectorAll(".donate-amt").forEach(function (el) {
+    var m = el.textContent.trim().match(/^\$(\d+)$/);
+    if (!m) return;
+    el.setAttribute("aria-hidden", "true");
+    el.setAttribute("data-count", m[1]); el.setAttribute("data-prefix", "$");
+    var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = "$" + m[1] + " ";
+    el.parentNode.insertBefore(sr, el);
+  });
   if (!calm) {
     document.documentElement.classList.add("anim");
+    document.querySelectorAll(".donate-amt[data-count]").forEach(function (el) { el.textContent = "$0"; });
     // cat cards rise in one after another (they are rendered from js/cats.js above)
-    document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card").forEach(function (c, i) {
+    document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card, .vol-card").forEach(function (c, i) {
       c.classList.add("reveal"); c.style.setProperty("--d", (i % 3) * 0.15 + "s");
     });
     document.querySelectorAll(".adopt-steps li").forEach(function (li, i) { li.style.setProperty("--d", i * 0.35 + "s"); });
@@ -391,16 +401,58 @@
         if (!en.isIntersecting) return;
         var el = en.target; io.unobserve(el);
         el.classList.add("in");
-        if (el.classList.contains("stats")) el.querySelectorAll("strong[data-count]").forEach(countUp);
+        if (el.classList.contains("stats") || el.classList.contains("donate-options")) el.querySelectorAll("[data-count]").forEach(countUp);
       });
     }, { threshold: 0.25 });
-    document.querySelectorAll(".reveal, .adopt-steps, .impact .stats").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".reveal, .adopt-steps, .impact .stats, .donate-options").forEach(function (el) { io.observe(el); });
     // if the visitor pauses animations mid-way, show everything at once
     var finish = function () {
       document.documentElement.classList.remove("anim");
-      document.querySelectorAll(".impact .stat strong[data-count]").forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+      document.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = (el.getAttribute("data-prefix") || "") + el.getAttribute("data-count"); });
     };
     if (motionButton) motionButton.addEventListener("click", function () { if (motionButton.dataset.paused === "true") finish(); });
+  }
+
+  // Donate: preset amounts or any amount of at least $5 (USD).
+  // Set DONATE_URL to your payment page (PayPal, Stripe Payment Link, Givebutter...) to go live;
+  // the chosen amount is passed as ?amount=.
+  var DONATE_URL = "";
+  var donateForm = document.getElementById("donate-form");
+  if (donateForm) {
+    var customBox = document.getElementById("amount-custom");
+    var customChoice = document.getElementById("amount-custom-choice");
+    var submitBtn = document.getElementById("donate-submit");
+    var errorBox = document.getElementById("donate-error");
+    var statusBox = document.getElementById("donate-status");
+    var chosen = function () {
+      var r = donateForm.querySelector('input[name="amount"]:checked');
+      if (!r) return NaN;
+      return r.value === "custom" ? parseFloat(customBox.value) : parseFloat(r.value);
+    };
+    var refresh = function () {
+      var a = chosen();
+      submitBtn.textContent = isFinite(a) && a >= 5 ? "Donate $" + (Math.round(a * 100) / 100) : "Donate";
+      if (errorBox.textContent && isFinite(a) && a >= 5) errorBox.textContent = "";
+    };
+    donateForm.addEventListener("change", refresh);
+    customBox.addEventListener("focus", function () { customChoice.checked = true; refresh(); });
+    customBox.addEventListener("input", function () { customChoice.checked = true; refresh(); });
+    donateForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var a = chosen();
+      if (!isFinite(a) || a < 5) {
+        errorBox.textContent = "Please enter an amount of at least $5.";
+        customBox.focus();
+        return;
+      }
+      a = Math.round(a * 100) / 100;
+      if (DONATE_URL) {
+        window.location.href = DONATE_URL + (DONATE_URL.indexOf("?") > -1 ? "&" : "?") + "amount=" + encodeURIComponent(a);
+      } else {
+        statusBox.textContent = "Thank you for choosing to give $" + a + "! Online donations aren't connected yet. Please contact us to donate in the meantime.";
+      }
+    });
+    refresh();
   }
 
 })();

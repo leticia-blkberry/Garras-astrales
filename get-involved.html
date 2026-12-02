@@ -81,12 +81,12 @@
         <h2><span class="hl">Volunteer</span> with us</h2>
         <p class="lead">Not able to foster? There's plenty more to do.</p>
         <div class="grid grid--3" style="margin-top:24px">
-          <div class="card"><h3>Transport</h3><p>Drive cats to vet appointments and adoption meet-ups.</p></div>
-          <div class="card"><h3>TNR support</h3><p>Help trap, neuter, and return community cats.</p></div>
-          <div class="card"><h3>Photos &amp; social</h3><p>Take beautiful photos and help our cats shine online.</p></div>
-          <div class="card"><h3>Events</h3><p>Staff adoption events and fundraisers.</p></div>
-          <div class="card"><h3>Admin</h3><p>Answer emails, process applications, and keep records tidy.</p></div>
-          <div class="card"><h3>Fundraising</h3><p>Help with grants, campaigns, and community partners.</p></div>
+          <div class="card vol-card"><div class="icon icon--anim" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/icons/vol-transport.png"><source src="assets/icons/vol-transport.mp4" type="video/mp4"></video></div><h3>Transport</h3><p>Drive cats to vet appointments and adoption meet-ups.</p></div>
+          <div class="card vol-card"><div class="icon icon--anim" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/icons/vol-tnr.png"><source src="assets/icons/vol-tnr.mp4" type="video/mp4"></video></div><h3>TNR support</h3><p>Help trap, neuter, and return community cats.</p></div>
+          <div class="card vol-card"><div class="icon icon--anim" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/icons/vol-photos.png"><source src="assets/icons/vol-photos.mp4" type="video/mp4"></video></div><h3>Photos &amp; social</h3><p>Take beautiful photos and help our cats shine online.</p></div>
+          <div class="card vol-card"><div class="icon icon--anim" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/icons/vol-events.png"><source src="assets/icons/vol-events.mp4" type="video/mp4"></video></div><h3>Events</h3><p>Staff adoption events and fundraisers.</p></div>
+          <div class="card vol-card"><div class="icon icon--anim" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/icons/vol-admin.png"><source src="assets/icons/vol-admin.mp4" type="video/mp4"></video></div><h3>Admin</h3><p>Answer emails, process applications, and keep records tidy.</p></div>
+          <div class="card vol-card"><div class="icon icon--anim" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/icons/vol-fundraising.png"><source src="assets/icons/vol-fundraising.mp4" type="video/mp4"></video></div><h3>Fundraising</h3><p>Help with grants, campaigns, and community partners.</p></div>
         </div>
         <div class="btn-row"><a class="btn btn--primary" href="contact.html?subject=Volunteer%20interest">Sign up to volunteer</a></div>
       </div>
@@ -97,16 +97,25 @@
         <div class="cta-band">
           <h2><span class="hl">Donate</span> to the cats</h2>
           <p>Every gift goes directly to the cats: vet bills, food, litter, medicine, and spay/neuter surgeries.</p>
-          <div class="grid grid--3" style="margin:28px 0">
-            <div class="card"><h3>$25</h3><p>Vaccines for one kitten</p></div>
-            <div class="card"><h3>$75</h3><p>One spay/neuter surgery</p></div>
-            <div class="card"><h3>$150</h3><p>A month of care for a foster litter</p></div>
-          </div>
-          <div class="btn-row" style="justify-content:center">
-            <a class="btn btn--primary" href="#">Donate online</a>
-            <a class="btn btn--ghost" href="#">Shop our wishlist</a>
-          </div>
-          <p class="form-note" style="color:var(--on-dark);margin-top:16px">Donation and wishlist links are placeholders — connect your payment provider.</p>
+          <form id="donate-form" class="donate-form" novalidate>
+            <fieldset>
+              <legend class="sr-only">Choose a donation amount</legend>
+              <div class="donate-options">
+                <label class="donate-option"><input type="radio" name="amount" value="25" checked><span class="donate-amt">$25</span><span class="donate-what">Vaccines for one kitten</span></label>
+                <label class="donate-option"><input type="radio" name="amount" value="75"><span class="donate-amt">$75</span><span class="donate-what">One spay/neuter surgery</span></label>
+                <label class="donate-option"><input type="radio" name="amount" value="150"><span class="donate-amt">$150</span><span class="donate-what">A month of care for a foster litter</span></label>
+                <label class="donate-option donate-option--custom"><input type="radio" name="amount" value="custom" id="amount-custom-choice"><span class="donate-amt">Any amount</span>
+                  <span class="donate-custom"><span aria-hidden="true">$</span><input type="number" id="amount-custom" name="custom" min="5" step="1" inputmode="numeric" placeholder="5" aria-label="Your amount in US dollars, $5 minimum" aria-describedby="donate-min"></span>
+                  <span class="donate-what" id="donate-min">$5 minimum, USD</span></label>
+              </div>
+            </fieldset>
+            <p id="donate-error" class="donate-error" role="alert"></p>
+            <div class="btn-row" style="justify-content:center">
+              <button type="submit" class="btn btn--primary" id="donate-submit">Donate $25</button>
+              <a class="btn btn--ghost" href="#">Shop our wishlist</a>
+            </div>
+            <p id="donate-status" class="form-note" role="status" style="color:var(--on-dark);margin-top:16px">Online donations are being set up. The donate button and wishlist link will work once the payment provider is connected.</p>
+          </form>
         </div>
       </div>
     </section>
