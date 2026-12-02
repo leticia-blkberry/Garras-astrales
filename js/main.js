@@ -1,5 +1,5 @@
 (function () {
-  // Mobile nav
+
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".site-nav");
   if (toggle && nav) {
@@ -8,21 +8,20 @@
       toggle.setAttribute("aria-expanded", String(open));
     };
     toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
-    // Escape closes the menu and puts focus back on the button
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
     });
-    // A tap outside the header closes it
+
     document.addEventListener("click", function (e) {
       if (nav.classList.contains("open") && !e.target.closest(".site-header")) setMenu(false);
     });
-    // Growing the window to desktop width resets it
+
     var desktop = window.matchMedia("(min-width: 881px)");
     var reset = function () { if (desktop.matches) setMenu(false); };
     if (desktop.addEventListener) desktop.addEventListener("change", reset); else desktop.addListener(reset);
   }
 
-  // Twinkling stars in hero sections
   document.querySelectorAll(".stars").forEach(function (layer) {
     for (var i = 0; i < 50; i++) {
       var s = document.createElement("i");
@@ -35,12 +34,10 @@
     }
   });
 
-  // Pause / play all looping video and animation (WCAG 2.2.2).
-  // Starts paused for visitors who ask their device for reduced motion; the choice is remembered.
-  // The control sits in the bottom-right corner of the page's hero, on the moving content.
-  // Icon only; its spoken label and tooltip say what it does.
   var motionButton = null;
   var motionHost = document.querySelector("main > .hero-portal, main > .hero, main > .cat-hero");
+  var motionOnLight = !motionHost || motionHost.classList.contains("cat-hero");
+  if (!motionHost) motionHost = document.querySelector("main > section");
   if (motionHost) {
     motionButton = document.createElement("button");
     motionButton.type = "button";
@@ -49,6 +46,7 @@
     motionButton.setAttribute("aria-label", "Pause animations");
     motionButton.title = "Pause animations";
     motionButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
+    if (motionOnLight) { motionButton.classList.add("motion-toggle--light"); motionHost.classList.add("motion-host"); }
     motionHost.appendChild(motionButton);
   }
   var saved = null;
@@ -82,9 +80,6 @@
     });
   }
 
-  // The emblem's silhouette drifts down the page as a soft shadow, crossing from side to side
-  // into each section. On the homepage it leaves from the hero emblem; on other pages from the hero.
-  // Scroll-linked, so it only moves when the visitor scrolls.
   var heroPortal = document.querySelector(".hero-portal, main > .hero, main > .cat-hero");
   var shadowSections = heroPortal ? [].slice.call(document.querySelectorAll("main > section")).filter(function (s) { return s !== heroPortal; }) : [];
   if (heroPortal && shadowSections.length) {
@@ -96,12 +91,12 @@
     var footer = document.querySelector(".site-footer");
     var sections = shadowSections;
     var emblem = heroPortal.querySelector(".portal");
-    var MAX_OPACITY = 0.07;      // keep in step with the contrast check in README (Accessibility)
+    var MAX_OPACITY = 0.07;
     var footerLogo = document.querySelector(".footer-logo");
-    // Where the emblem sits inside the footer lockup image, and inside the shadow box (measured from the PNGs)
+
     var EMBLEM_IN_LOCKUP = { x: 0.2183, y: 0.0147, w: 0.5578, h: 0.6905 };
     var EMBLEM_IN_SHADOW = 0.9583;
-    // Hidden for reduced motion / paused animations: then the footer logo simply shows as normal
+
     var shadowActive = function () { return getComputedStyle(shadow).display !== "none"; };
     var ticking = false;
 
@@ -109,13 +104,13 @@
       ticking = false;
       var vw = window.innerWidth, vh = window.innerHeight;
       var size = shadow.offsetWidth, sh = shadow.offsetHeight;
-      var y = window.scrollY + vh / 2;              // page position at the middle of the screen
-      // Each section has a resting spot: alternate right, left, right...
+      var y = window.scrollY + vh / 2;
+
       var stops = sections.map(function (sec, i) {
         var top = sec.offsetTop, h = sec.offsetHeight;
         return { at: top + h / 2, x: i % 2 === 0 ? vw * 0.62 : vw * 0.04 - size * 0.15, rot: i % 2 === 0 ? 10 : -10 };
       });
-      var startX = vw * 0.04 - size * 0.15;          // other pages: start on the left
+      var startX = vw * 0.04 - size * 0.15;
       if (emblem) { var r = emblem.getBoundingClientRect(); startX = r.left + r.width / 2 - size / 2; }
       var start = { at: heroPortal.offsetTop + heroPortal.offsetHeight / 2, x: startX, rot: 0 };
       stops.unshift(start);
@@ -125,25 +120,23 @@
       }
       if (y > stops[stops.length - 1].at) a = b;
       var t = b.at === a.at ? 0 : Math.min(1, Math.max(0, (y - a.at) / (b.at - a.at)));
-      t = t * t * (3 - 2 * t);                      // ease in and out between stops
+      t = t * t * (3 - 2 * t);
       var x = a.x + (b.x - a.x) * t;
       var rot = a.rot + (b.rot - a.rot) * t;
       var scale = 0.9 + 0.2 * Math.sin(t * Math.PI);
       var ty = vh / 2 - sh / 2;
-      // Fade in as the hero leaves the screen
+
       var heroBottom = heroPortal.getBoundingClientRect().bottom;
       var fadeIn = Math.min(1, Math.max(0, (vh * 0.75 - heroBottom) / (vh * 0.5)));
       var opacity = MAX_OPACITY * fadeIn;
       var morph = 0, handoff = 0;
 
-      // Near the end, the shadow shrinks onto the footer emblem, takes on its colours and becomes it
       if (footerLogo && footerLogo.offsetWidth) {
         var f = footerLogo.getBoundingClientRect();
-        var targetW = (f.width * EMBLEM_IN_LOCKUP.w) / EMBLEM_IN_SHADOW;          // shadow width that matches the emblem
+        var targetW = (f.width * EMBLEM_IN_LOCKUP.w) / EMBLEM_IN_SHADOW;
         var cx = f.left + f.width * (EMBLEM_IN_LOCKUP.x + EMBLEM_IN_LOCKUP.w / 2);
         var cy = f.top + f.height * (EMBLEM_IN_LOCKUP.y + EMBLEM_IN_LOCKUP.h / 2);
-        // 0 while the footer logo is still LEAD px below the screen, 1 once it is fully in view --
-        // or by the time the page can't scroll any further, so the hand-off always finishes
+
         var LEAD = vh * 0.45;
         var logoTop = f.top + window.scrollY;
         var startY = logoTop - vh - LEAD;
@@ -156,9 +149,9 @@
         ty += (cy - sh / 2 - ty) * e;
         rot += (0 - rot) * e;
         scale += (targetW / size - scale) * e;
-        morph = Math.min(1, Math.max(0, (e - 0.4) / 0.55));                         // espresso -> logo colours
+        morph = Math.min(1, Math.max(0, (e - 0.4) / 0.55));
         opacity += (1 - opacity) * morph;
-        handoff = Math.min(1, Math.max(0, (p - 0.9) / 0.1));                         // real footer logo takes over
+        handoff = Math.min(1, Math.max(0, (p - 0.9) / 0.1));
       }
       shadow.style.transform = "translate(" + x + "px," + ty + "px) rotate(" + rot + "deg) scale(" + scale + ")";
       shadow.style.setProperty("--morph", morph.toFixed(3));
@@ -172,20 +165,21 @@
     place();
   }
 
-  // Parallax: the photo behind "Can't adopt right now?" moves slower than the page.
-  // Off for reduced motion and when animations are paused.
-  var helpBg = document.querySelector(".help-bg");
-  if (helpBg) {
+  var parallaxLayers = [].slice.call(document.querySelectorAll(".parallax-bg"));
+  if (parallaxLayers.length) {
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
     var pTick = false;
     var parallax = function () {
       pTick = false;
-      if ((reduceMotion && reduceMotion.matches) || document.documentElement.classList.contains("motion-paused")) {
-        helpBg.style.transform = ""; return;
-      }
-      var r = helpBg.parentElement.getBoundingClientRect();
-      var offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.15;
-      helpBg.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+      var still = (reduceMotion && reduceMotion.matches) || document.documentElement.classList.contains("motion-paused");
+      parallaxLayers.forEach(function (layer) {
+        if (still) { layer.style.transform = ""; return; }
+        var r = layer.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        var room = Math.max(0, (layer.offsetHeight - r.height) / 2 - 1);
+        var offset = Math.max(-room, Math.min(room, (r.top + r.height / 2 - window.innerHeight / 2) * -0.15));
+        layer.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+      });
     };
     var pRequest = function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } };
     window.addEventListener("scroll", pRequest, { passive: true });
@@ -193,7 +187,6 @@
     parallax();
   }
 
-  // Sticky header: slim it down once the page has scrolled past the top bar
   var siteHeader = document.querySelector(".site-header");
   if (siteHeader) {
     var stuck = function () { siteHeader.classList.toggle("is-stuck", window.scrollY > 40); };
@@ -201,13 +194,10 @@
     stuck();
   }
 
-  // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
 
-  // Cat cards
-  // Shown until a cat has a real photo
   var PLACEHOLDER = '<img class="placeholder" src="assets/logo-mark.png" alt="" loading="lazy">';
 
   function esc(str) {
@@ -216,14 +206,13 @@
     return d.innerHTML;
   }
 
-  // Each cat has its own page: cat.html?c=<slug>, where the slug comes from the name ("Orión" -> "orion")
   function slugOf(cat) {
     return (cat.slug || cat.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
   function catUrl(cat) { return "cat.html?c=" + encodeURIComponent(slugOf(cat)); }
   function catPhoto(cat) {
-    // Portrait frame; photoPos keeps the cat's whole head and chest in view. The blurred copy fills any gap.
+
     return cat.photo
       ? '<img class="cat-photo-fill" src="' + esc(cat.photo) + '" alt="" aria-hidden="true" loading="lazy">' +
         '<img class="cat-photo-main" src="' + esc(cat.photo) + '" alt="' + esc(cat.photoAlt || ("Photo of " + cat.name)) + '"' +
@@ -282,7 +271,6 @@
     render("all");
   }
 
-  // Cat profile page (cat.html?c=<slug>)
   var profile = document.getElementById("cat-profile");
   if (profile) {
     var wanted = new URLSearchParams(window.location.search).get("c") || "";
@@ -305,7 +293,7 @@
         '<a class="btn btn--primary" href="' + meetUrl(cat) + '">Meet ' + firstName(cat) + "</a>" +
         '<a class="btn btn--ghost" href="adopt.html">See all cats</a>' +
         "</div></div>";
-      // related cats first (same pair note), then the rest
+
       var rest = cats.filter(function (c) { return c !== cat; });
       rest.sort(function (a, b) { return (b.pair && b.pair === cat.pair) - (a.pair && a.pair === cat.pair); });
       if (rest.length) others.innerHTML = rest.map(catCard).join("");
@@ -319,15 +307,12 @@
     }
   }
 
-  // Prefill contact subject from ?subject=
   var subjectField = document.getElementById("subject");
   if (subjectField) {
     var params = new URLSearchParams(window.location.search);
     if (params.get("subject")) subjectField.value = params.get("subject");
   }
 
-  // Contact form: sends to contact.php without leaving the page.
-  // Without JavaScript the form still posts normally and contact.php redirects back.
   var form = document.getElementById("contact-form");
   if (form) {
     var status = document.getElementById("form-status");
@@ -355,8 +340,7 @@
         .finally(function () { button.disabled = false; });
     });
   }
-  // Scroll-in animations: staggered cat cards, adoption steps one by one, counting impact numbers.
-  // Skipped (everything shown as-is) for reduced motion, paused animations, or old browsers.
+
   var calm = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
              document.documentElement.classList.contains("motion-paused") || !("IntersectionObserver" in window);
   var countUp = function (el) {
@@ -369,7 +353,7 @@
     };
     requestAnimationFrame(step);
   };
-  // Impact numbers: screen readers get the real number; the visible digits count up
+
   document.querySelectorAll(".impact .stat strong").forEach(function (el) {
     var n = el.textContent.trim();
     if (!/^\d+$/.test(n)) return;
@@ -378,7 +362,7 @@
     var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = n + " ";
     el.parentNode.insertBefore(sr, el);
   });
-  // Donation amounts ($25, $75, $150): same treatment, counting up from $0
+
   document.querySelectorAll(".donate-amt").forEach(function (el) {
     var m = el.textContent.trim().match(/^\$(\d+)$/);
     if (!m) return;
@@ -390,7 +374,7 @@
   if (!calm) {
     document.documentElement.classList.add("anim");
     document.querySelectorAll(".donate-amt[data-count]").forEach(function (el) { el.textContent = "$0"; });
-    // cat cards rise in one after another (they are rendered from js/cats.js above)
+
     document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card, .vol-card").forEach(function (c, i) {
       c.classList.add("reveal"); c.style.setProperty("--d", (i % 3) * 0.15 + "s");
     });
@@ -407,7 +391,7 @@
       });
     }, { threshold: 0.25 });
     document.querySelectorAll(".reveal, .adopt-steps, .steps, .impact .stats, .donate-options").forEach(function (el) { io.observe(el); });
-    // if the visitor pauses animations mid-way, show everything at once
+
     var finish = function () {
       document.documentElement.classList.remove("anim");
       document.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = (el.getAttribute("data-prefix") || "") + el.getAttribute("data-count"); });
@@ -415,9 +399,6 @@
     if (motionButton) motionButton.addEventListener("click", function () { if (motionButton.dataset.paused === "true") finish(); });
   }
 
-  // Donate: preset amounts or any amount of at least $5 (USD).
-  // Set DONATE_URL to your payment page (PayPal, Stripe Payment Link, Givebutter...) to go live;
-  // the chosen amount is passed as ?amount=.
   var DONATE_URL = "";
   var donateForm = document.getElementById("donate-form");
   if (donateForm) {

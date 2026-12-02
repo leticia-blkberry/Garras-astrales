@@ -1,11 +1,5 @@
-// Adoptable cats. Edit this list to update the Adopt page and the homepage preview.
-// Fields:
-//   name, age ("kitten" | "young" | "adult" | "senior", used by the Adopt page filters),
-//   ageLabel, sex, coat (optional), photo (path like "assets/cats/kaya.jpg", or "" for the placeholder),
-//   photoAlt (what the photo shows, for screen readers), photoPos (crop focus, e.g. "50% 30%" keeps the face in wide cards),
-//   traits (short tags), story, pairShort (optional one-line badge, e.g. for related cats),
-//   pair (optional longer note shown with the full story under "Read more"),
-//   status ("available" | "pending"), featured (true shows on homepage; the first three are used)
+
+
 var KAYA_BEBA = "Kaya and Beba are mother and daughter, each with her own special personality. They can each find their own forever home, or perhaps someone might fall in love with both!";
 window.GA_CATS = [
   {

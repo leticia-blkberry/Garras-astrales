@@ -1,13 +1,4 @@
 <?php
-/**
- * Contact form handler for SiteGround (or any PHP host).
- *
- * SET THESE TWO ADDRESSES before going live:
- *   $TO   - where messages are delivered (any inbox).
- *   $FROM - must be an address on YOUR domain (e.g. website@garrasastrales.org),
- *           created in SiteGround Site Tools > Email > Accounts. Mail sent "from"
- *           other domains is likely to land in spam.
- */
 $TO   = 'hello@example.org';
 $FROM = 'website@example.org';
 
@@ -29,12 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Honeypot: real people never see or fill this field; bots usually do.
 if (!empty($_POST['website'])) {
     respond(true, 'Thanks! Your message has been sent.', $wantsJson);
 }
 
-// Reject submissions made faster than a human could type them.
 $started = isset($_POST['started']) ? (int) $_POST['started'] : 0;
 if ($started > 0 && (time() * 1000 - $started) < 3000) {
     respond(true, 'Thanks! Your message has been sent.', $wantsJson);
@@ -52,7 +41,6 @@ $topic   = clean('topic', 100);
 $subject = clean('subject', 150);
 $message = clean('message', 5000);
 
-// Header fields must be single-line to prevent header injection.
 $name    = str_replace("\n", ' ', $name);
 $subject = str_replace("\n", ' ', $subject);
 $topic   = str_replace("\n", ' ', $topic);
