@@ -696,3 +696,13 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
     var(--espresso) url("../assets/donate-banner.jpg") center 40% / cover no-repeat;
 }
 .donate-section .cta-band { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+
+/* About: mission and story at a comfortable reading width */
+.mission { max-width: 820px; }
+.story-inner { max-width: 760px; }
+.story-intro {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  line-height: 1.35; color: var(--espresso); margin: 0 0 1.2em; padding-left: 18px; border-left: 3px solid var(--amber-deep);
+}
+.story-body p { margin: 0 0 1.1em; font-size: 1.06rem; line-height: 1.75; }
+.story-body p:last-child { margin-bottom: 0; }
