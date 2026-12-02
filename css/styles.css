@@ -642,13 +642,14 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 
 /* ---------- Scroll-in animations (js/main.js adds .anim to <html>; without JS or with reduced
    motion / paused animations everything simply shows) ---------- */
-.anim .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-.anim .reveal.in { opacity: 1; transform: none; }
+/* transitions live on the "in" state only, so hiding is instant and only the reveal animates */
+.anim .reveal { opacity: 0; transform: translateY(24px); }
+.anim .reveal.in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
 /* adoption steps: number pops, then the text slides in */
-.anim .adopt-steps li { opacity: 0; transform: translateX(-16px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(var(--d, 0s) + 0.15s); }
-.anim .adopt-steps li::before { transform: scale(0); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--d, 0s); }
-.anim .adopt-steps.in li { opacity: 1; transform: none; }
-.anim .adopt-steps.in li::before { transform: scale(1); }
+.anim :is(.adopt-steps, .steps) li { opacity: 0; transform: translateX(-16px); }
+.anim :is(.adopt-steps, .steps) li::before { transform: scale(0); }
+.anim :is(.adopt-steps, .steps).in li { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(var(--d, 0s) + 0.15s); }
+.anim :is(.adopt-steps, .steps).in li::before { transform: scale(1); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--d, 0s); }
 /* cat cards: photo eases in on hover */
 .cat-photo-main { transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
 .cat-card:hover .cat-photo-main { transform: scale(1.05); }

@@ -394,7 +394,9 @@
     document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card, .vol-card").forEach(function (c, i) {
       c.classList.add("reveal"); c.style.setProperty("--d", (i % 3) * 0.15 + "s");
     });
-    document.querySelectorAll(".adopt-steps li").forEach(function (li, i) { li.style.setProperty("--d", i * 0.35 + "s"); });
+    document.querySelectorAll(".adopt-steps, .steps").forEach(function (list) {
+      list.querySelectorAll("li").forEach(function (li, i) { li.style.setProperty("--d", i * 0.35 + "s"); });
+    });
     document.querySelectorAll(".impact .stat strong[data-count]").forEach(function (el) { el.textContent = "0"; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -404,7 +406,7 @@
         if (el.classList.contains("stats") || el.classList.contains("donate-options")) el.querySelectorAll("[data-count]").forEach(countUp);
       });
     }, { threshold: 0.25 });
-    document.querySelectorAll(".reveal, .adopt-steps, .impact .stats, .donate-options").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".reveal, .adopt-steps, .steps, .impact .stats, .donate-options").forEach(function (el) { io.observe(el); });
     // if the visitor pauses animations mid-way, show everything at once
     var finish = function () {
       document.documentElement.classList.remove("anim");
