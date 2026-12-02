@@ -688,3 +688,11 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 .donate-custom input:focus { outline: 3px solid var(--espresso); outline-offset: 1px; }
 .donate-error { min-height: 1.4em; margin: 8px 0 0; font-weight: 700; color: var(--amber-soft); }
 .donate-form .btn-row { margin-top: 12px; }
+
+/* Donate to the cats: sleeping-cat photo under a dark espresso overlay
+   (0.8 keeps cream text above 4.5:1 even over the white bed) */
+.cta-band.donate-band {
+  background:
+    linear-gradient(180deg, rgba(43, 36, 32, 0.8), rgba(43, 36, 32, 0.86)),
+    var(--espresso) url("../assets/donate-banner.jpg") center 40% / cover no-repeat;
+}
