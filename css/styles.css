@@ -721,3 +721,14 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 @media (max-width: 640px) {
   .story-fig--right, .story-fig--left { float: none; width: 100%; margin: 0 0 1.4em; transform: none; }
 }
+
+/* What we believe: tuxedo cat photo under a dark overlay */
+.section--alt.believe-section {
+  background:
+    linear-gradient(180deg, rgba(43, 36, 32, 0.72), rgba(43, 36, 32, 0.8)),
+    var(--espresso-deep) url("../assets/believe-banner.jpg") 70% 55% / cover no-repeat;
+  border-color: var(--espresso-deep);
+}
+.believe-section h2 { color: var(--cream); }
+.believe-section h2 .hl { color: var(--amber); }
+.believe-section .card { color: var(--ink); }
