@@ -706,3 +706,18 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 }
 .story-body p { margin: 0 0 1.1em; font-size: 1.06rem; line-height: 1.75; }
 .story-body p:last-child { margin-bottom: 0; }
+
+/* Our story: photos set into the text */
+.story-inner { max-width: 880px; }
+.story-body::after { content: ""; display: block; clear: both; }
+.story-fig { margin: 0 0 1.4em; }
+.story-fig img {
+  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  box-shadow: 0 10px 24px rgba(43, 36, 32, 0.16);
+}
+.story-fig--wide img { aspect-ratio: 15 / 8; object-fit: cover; }
+.story-fig--right { float: right; width: min(42%, 340px); margin: 6px 0 1.2em 28px; transform: rotate(1.5deg); }
+.story-fig--left  { float: left;  width: min(42%, 340px); margin: 6px 28px 1.2em 0; transform: rotate(-1.5deg); }
+@media (max-width: 640px) {
+  .story-fig--right, .story-fig--left { float: none; width: 100%; margin: 0 0 1.4em; transform: none; }
+}
