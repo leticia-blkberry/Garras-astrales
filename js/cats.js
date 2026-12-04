@@ -47,5 +47,33 @@ window.GA_CATS = [
     story: "Gris is a 2-year-old white and grey girl looking for a loving home of her own. Get in touch to hear more about her and to arrange a visit!",
     status: "available",
     featured: true
+  },
+  {
+    name: "Momo",
+    age: "kitten",
+    ageLabel: "3 months old",
+    sex: "Male",
+    coat: "Siamese flame point",
+    photo: "",
+    traits: ["Playful", "Loving"],
+    story: "Meet Momo! This adorable 3-month-old Siamese Flame Point kitten is full of personality. He's super playful, loving, and always ready for some fun. He's looking for a loving home where he can grow, play, and receive lots of affection!",
+    pair: "Momo and Melchor are brothers.",
+    pairShort: "Brother of Melchor",
+    status: "available",
+    featured: false
+  },
+  {
+    name: "Melchor",
+    age: "kitten",
+    ageLabel: "3 months old",
+    sex: "Male",
+    coat: "Cow pattern",
+    photo: "",
+    traits: ["Playful", "Sweet", "Special care"],
+    story: "Meet Melchor! This handsome 3-month-old cow-patterned kitten is Momo's brother. He's playful, sweet, and full of love. He currently has a corneal ulcer in his left eye, but that doesn't stop him from enjoying life and being his adorable self. He's looking for a loving family to call his own!",
+    pair: "Momo and Melchor are brothers.",
+    pairShort: "Brother of Momo",
+    status: "available",
+    featured: false
   }
 ];

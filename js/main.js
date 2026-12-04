@@ -254,6 +254,19 @@
     featured.innerHTML = cats.filter(function (c) { return c.featured; }).slice(0, 3).map(catCard).join("");
   }
 
+  var availBox = document.getElementById("avail");
+  if (availBox) {
+    var n = cats.filter(function (c) { return c.status !== "adopted"; }).length;
+    var kittens = cats.filter(function (c) { return c.status !== "adopted" && c.age === "kitten"; }).length;
+    var words = n === 1 ? (kittens ? "kitten" : "cat") + " available for adoption" : (kittens ? "cats and kittens" : "cats") + " available for adoption";
+    var numEl = document.getElementById("avail-num");
+    numEl.textContent = n;
+    numEl.setAttribute("data-count", n);
+    document.getElementById("avail-label").textContent = words;
+    document.getElementById("avail-sr").textContent = n + " " + words;
+    availBox.hidden = false;
+  }
+
   var list = document.getElementById("cat-list");
   if (list) {
     var render = function (filter) {
@@ -375,6 +388,7 @@
   if (!calm) {
     document.documentElement.classList.add("anim");
     document.querySelectorAll(".donate-amt[data-count]").forEach(function (el) { el.textContent = "$0"; });
+    document.querySelectorAll(".avail-num[data-count]").forEach(function (el) { el.textContent = "0"; });
 
     document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card, .vol-card").forEach(function (c, i) {
       c.classList.add("reveal"); c.style.setProperty("--d", (i % 3) * 0.15 + "s");
@@ -388,10 +402,10 @@
         if (!en.isIntersecting) return;
         var el = en.target; io.unobserve(el);
         el.classList.add("in");
-        if (el.classList.contains("stats") || el.classList.contains("donate-options")) el.querySelectorAll("[data-count]").forEach(countUp);
+        if (el.classList.contains("stats") || el.classList.contains("donate-options") || el.classList.contains("avail")) el.querySelectorAll("[data-count]").forEach(countUp);
       });
     }, { threshold: 0.25 });
-    document.querySelectorAll(".reveal, .adopt-steps, .steps, .impact .stats, .donate-options").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".reveal, .adopt-steps, .steps, .impact .stats, .donate-options, .avail").forEach(function (el) { io.observe(el); });
 
     var finish = function () {
       document.documentElement.classList.remove("anim");

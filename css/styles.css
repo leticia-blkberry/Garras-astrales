@@ -726,3 +726,16 @@ font[style] { background: none !important; box-shadow: none !important; }
 .footer-ico video { width: 100%; height: 100%; transform: scale(0.95); }
 .footer-ico.footer-ico--ig, .contact-ico.contact-ico--ig { background: var(--espresso); }
 .footer-ico video { transform: scale(0.78); }
+
+.avail {
+  display: inline-flex; align-items: center; gap: 14px; margin: 0 0 24px; padding: 12px 22px 12px 12px;
+  border-radius: 999px; background: var(--espresso); color: var(--cream); box-shadow: var(--shadow);
+}
+.avail[hidden] { display: none; }
+.avail-num {
+  display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 10px; border-radius: 999px;
+  background: var(--amber); color: var(--espresso);
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.9rem; line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.avail-text { font-weight: 700; }
