@@ -697,3 +697,21 @@ font[style] { background: none !important; box-shadow: none !important; }
   font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.3; color: var(--amber-text);
 }
 .tagline::before, .tagline::after { content: ""; display: block; width: 40px; height: 2px; margin: 12px auto; background: var(--amber-deep); }
+
+.icon--anim {
+  display: grid; place-items: center; border-radius: 50%; overflow: hidden;
+  background: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 14px rgba(43, 36, 32, 0.12);
+  margin: 0 0 14px;
+}
+.icon--anim video { width: 78%; height: 78%; }
+.vol-card .icon--anim { margin: 0 0 14px; width: 80px; height: 80px; }
+.footer-ico {
+  display: grid; place-items: center; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 3px 8px rgba(43, 36, 32, 0.12);
+}
+.footer-ico video { width: 92%; height: 92%; transform: scale(1.15); }
+.contact-ico { box-shadow: 0 0 0 1px var(--line), 0 4px 10px rgba(43, 36, 32, 0.12); }
+.contact-ico video { width: 88%; height: 88%; transform: scale(1.1); }
+.footer-ico--ig, .contact-ico--ig { box-shadow: none; }
+.footer-bottom { justify-content: flex-start; gap: 8px 20px; align-items: center; }
+.footer-ico.footer-ico--ig { background: var(--espresso); color: var(--amber); }
