@@ -739,3 +739,17 @@ font[style] { background: none !important; box-shadow: none !important; }
   font-variant-numeric: lining-nums tabular-nums;
 }
 .avail-text { font-weight: 700; }
+.top-bar-ig, .footer-ico.footer-ico--ig, .contact-ico.contact-ico--ig {
+  background: var(--amber); color: var(--espresso); box-shadow: 0 4px 12px rgba(43, 36, 32, 0.16);
+}
+.top-bar-ig { box-shadow: 0 0 0 2px var(--espresso), 0 3px 8px rgba(43, 36, 32, 0.18); }
+.top-bar-ig:hover { background: var(--espresso); color: var(--amber); box-shadow: 0 0 0 2px var(--espresso); }
+.top-bar-ig svg rect, .top-bar-ig svg circle, .footer-ico--ig svg rect, .footer-ico--ig svg circle,
+.contact-ico--ig svg rect, .contact-ico--ig svg circle { stroke-width: 2.2; }
+
+.top-bar-ig, .footer-ico--ig, .contact-ico--ig { color: var(--espresso); }
+.top-bar-ig .ig-lens, .footer-ico--ig .ig-lens, .contact-ico--ig .ig-lens { fill: var(--cream); }
+.top-bar-ig .ig-dot, .footer-ico--ig .ig-dot, .contact-ico--ig .ig-dot { fill: var(--cream); stroke: var(--espresso); stroke-width: 0.9; }
+.top-bar-ig { width: 32px; height: 32px; background: var(--amber); box-shadow: 0 0 0 2px var(--espresso), 0 3px 8px rgba(43, 36, 32, 0.2); }
+.top-bar-ig:hover { background: var(--amber-soft); color: var(--espresso); }
+.top-bar-ig .ig-icon { width: 17px; height: 17px; }
