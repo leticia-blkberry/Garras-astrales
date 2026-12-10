@@ -753,3 +753,28 @@ font[style] { background: none !important; box-shadow: none !important; }
 .top-bar-ig { width: 32px; height: 32px; background: var(--amber); box-shadow: 0 0 0 2px var(--espresso), 0 3px 8px rgba(43, 36, 32, 0.2); }
 .top-bar-ig:hover { background: var(--amber-soft); color: var(--espresso); }
 .top-bar-ig .ig-icon { width: 17px; height: 17px; }
+
+.nf-hero { padding: 64px 0 80px; text-align: center; }
+.nf-inner { display: flex; flex-direction: column; align-items: center; }
+.nf-inner .lead { margin-inline: auto; }
+.nf-inner .btn-row { justify-content: center; }
+.nf-code {
+  display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 20px); margin: 0 0 8px;
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; line-height: 1;
+  font-size: clamp(6rem, 22vw, 12rem); color: var(--amber);
+  text-shadow: 0 6px 30px rgba(233, 160, 72, 0.25);
+}
+.nf-emblem { width: clamp(84px, 19vw, 170px); height: auto; animation: nf-float 6s ease-in-out infinite; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35)); }
+@keyframes nf-float { 50% { transform: translateY(-10px) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .nf-emblem { animation: none; } }
+.nf-eyebrow { justify-content: center; }
+.nf-eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+.nf-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; margin-top: 28px; color: var(--on-dark); }
+.nf-links span { font-weight: 700; margin-right: 4px; }
+.nf-links a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 6px 16px; border-radius: 999px;
+  color: var(--cream); text-decoration: none; font-weight: 700; border: 1px solid rgba(248, 241, 236, 0.35);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.nf-links a:hover { background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+.nf-links a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
