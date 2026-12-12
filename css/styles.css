@@ -904,3 +904,4 @@ body:has(.nf-hero) { min-height: 100vh; min-height: 100svh; display: flex; flex-
 body:has(.nf-hero) > main { flex: 1; display: flex; flex-direction: column; }
 .nf-hero { flex: 1; display: flex; align-items: center; }
 .nf-hero > .nf-inner { width: 100%; }
+.nf-code .nf-cat { width: clamp(84px, 17vw, 160px); height: clamp(84px, 17vw, 160px); margin: 0 4px; flex: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(233, 160, 72, 0.25); }
