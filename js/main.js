@@ -325,6 +325,8 @@
   if (subjectField) {
     var params = new URLSearchParams(window.location.search);
     if (params.get("subject")) subjectField.value = params.get("subject");
+    var topicField = document.getElementById("topic");
+    if (topicField && /boarding/i.test(params.get("subject") || "")) topicField.value = "Cat boarding";
   }
 
   var form = document.getElementById("contact-form");
