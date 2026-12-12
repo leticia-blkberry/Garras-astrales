@@ -395,7 +395,7 @@
     document.querySelectorAll("#featured-cats .cat-card, #cat-list .cat-card, #other-cats .cat-card, .vol-card").forEach(function (c, i) {
       c.classList.add("reveal"); c.style.setProperty("--d", (i % 3) * 0.15 + "s");
     });
-    document.querySelectorAll(".adopt-steps, .steps").forEach(function (list) {
+    document.querySelectorAll(".adopt-steps, .steps, .checks").forEach(function (list) {
       list.querySelectorAll("li").forEach(function (li, i) { li.style.setProperty("--d", i * 0.35 + "s"); });
     });
     document.querySelectorAll(".impact .stat strong[data-count]").forEach(function (el) { el.textContent = "0"; });
@@ -407,7 +407,7 @@
         if (el.classList.contains("stats") || el.classList.contains("donate-options") || el.classList.contains("avail")) el.querySelectorAll("[data-count]").forEach(countUp);
       });
     }, { threshold: 0.25 });
-    document.querySelectorAll(".reveal, .adopt-steps, .steps, .impact .stats, .donate-options, .avail").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".reveal, .adopt-steps, .steps, .checks, .impact .stats, .donate-options, .avail").forEach(function (el) { io.observe(el); });
 
     var finish = function () {
       document.documentElement.classList.remove("anim");
@@ -479,9 +479,7 @@
         var t = el.textContent.trim();
         if (fixed[t] && el.children.length === 0) { el.textContent = fixed[t]; el.setAttribute("translate", "no"); }
       });
-      langButton.textContent = "English";
-      langButton.setAttribute("lang", "en");
-      langButton.setAttribute("aria-label", "View this site in English");
+      langButton.setAttribute("aria-checked", "true");
       var holder = document.createElement("div"); holder.id = "google_translate_element"; document.body.appendChild(holder);
       window.gaTranslateInit = function () {
         new google.translate.TranslateElement({ pageLanguage: "en", includedLanguages: "es", autoDisplay: false }, "google_translate_element");
@@ -489,12 +487,46 @@
       var gs = document.createElement("script");
       gs.src = "https://translate.google.com/translate_a/element.js?cb=gaTranslateInit";
       document.body.appendChild(gs);
-    } else {
-      langButton.setAttribute("aria-label", "Ver este sitio en español");
     }
     langButton.addEventListener("click", function () {
       writeLang(current === "es" ? "en" : "es");
       location.reload();
+    });
+  }
+
+  var bForm = document.getElementById("boarding-form");
+  if (bForm) {
+    var bStatus = document.getElementById("boarding-status"), bError = document.getElementById("boarding-error");
+    bForm.querySelector('[name="started"]').value = Date.now();
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    var iso = today.toISOString().slice(0, 10);
+    var dIn = document.getElementById("b-in"), dOut = document.getElementById("b-out");
+    dIn.min = iso; dOut.min = iso;
+    dIn.addEventListener("change", function () { if (dIn.value) dOut.min = dIn.value; });
+    bForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      bError.textContent = "";
+      var name = document.getElementById("b-name"), email = document.getElementById("b-email"), cats = document.getElementById("b-cats");
+      var problem = null;
+      if (!name.value.trim()) problem = [name, "Please enter your name."];
+      else if (!email.validity.valid || !email.value) problem = [email, "Please enter a valid email address."];
+      else if (!cats.value || cats.value < 1) problem = [cats, "Please tell us how many cats will stay."];
+      else if (!dIn.value) problem = [dIn, "Please choose a drop-off date."];
+      else if (!dOut.value) problem = [dOut, "Please choose a pick-up date."];
+      else if (dOut.value < dIn.value) problem = [dOut, "The pick-up date needs to be after the drop-off date."];
+      if (problem) { bError.textContent = problem[1]; problem[0].setAttribute("aria-invalid", "true"); problem[0].focus(); return; }
+      bForm.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
+      bForm.querySelector('[name="subject"]').value = "Boarding request: " + dIn.value + " to " + dOut.value;
+      bForm.querySelector('[name="message"]').value =
+        "Boarding request\nDrop-off: " + dIn.value + "\nPick-up: " + dOut.value + "\nNumber of cats: " + cats.value +
+        "\nPhone: " + (document.getElementById("b-phone").value || "not given") +
+        "\n\nAbout the cat(s):\n" + (document.getElementById("b-about").value || "(nothing added)");
+      var btn = bForm.querySelector('[type="submit"]'); btn.disabled = true; bStatus.textContent = "Sending…";
+      fetch(bForm.action, { method: "POST", body: new FormData(bForm), headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (data) { bStatus.textContent = data.ok ? "Thanks! Your boarding request has been sent. We\u2019ll be in touch to confirm." : data.message; if (data.ok) bForm.reset(); })
+        .catch(function () { bStatus.textContent = "Sorry, the request couldn\u2019t be sent. Please email us or use the contact page."; })
+        .finally(function () { btn.disabled = false; });
     });
   }
 
