@@ -595,3 +595,25 @@
   });
 
 })();
+
+(function () {
+  var go = function () { window.location.href = "play"; };
+  var typed = "";
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (!e.key || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === "meow" && !document.getElementById("game")) go();
+  });
+  var tapper = function (el, need) {
+    if (!el) return;
+    var n = 0, timer;
+    el.addEventListener("click", function () {
+      n++; clearTimeout(timer); timer = setTimeout(function () { n = 0; }, 2500);
+      if (n >= need) go();
+    });
+  };
+  tapper(document.querySelector(".footer-logo"), 5);
+  tapper(document.querySelector(".nf-cat"), 3);
+})();
