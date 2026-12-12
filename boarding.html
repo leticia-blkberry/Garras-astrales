@@ -93,7 +93,21 @@
       </div>
     </section>
 
-    <section class="section contact-section boarding-request" id="request" aria-labelledby="request-title">
+    <section class="section requirements" aria-labelledby="req-title">
+      <div class="container">
+        <div class="req-card">
+          <h2 id="req-title">Boarding <span class="hl">requirements</span></h2>
+          <p>To keep every cat in our care healthy, all boarders must be:</p>
+          <ul class="checks req-list">
+            <li><strong>Flea-free.</strong> We can&rsquo;t accept cats with fleas, since they spread quickly between cats.</li>
+            <li><strong>Up to date on vaccines.</strong> Please bring your cat&rsquo;s vaccination records to drop-off.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section boarding-request parallax-host" id="request" aria-labelledby="request-title">
+      <div class="parallax-bg request-bg" aria-hidden="true"></div>
       <div class="container">
         <form id="boarding-form" class="card contact-card boarding-form" action="contact.php" method="post" novalidate>
           <div class="contact-card-head">
@@ -118,6 +132,7 @@
             <div><label for="b-out">Pick-up date <span class="req">(required)</span></label><input id="b-out" name="pickup" type="date" required></div>
           </div>
           <div><label for="b-about">About your cat(s)</label><textarea id="b-about" name="about" rows="4" aria-describedby="b-about-hint"></textarea><p class="form-note" id="b-about-hint">Names, ages, diet, medication, and anything that helps them feel safe.</p></div>
+          <div class="consent"><input type="checkbox" id="b-reqs" name="requirements" value="yes" required><label for="b-reqs">My cat is flea-free and up to date on vaccines <span class="req">(required)</span></label></div>
           <p id="boarding-error" class="donate-error boarding-error" role="alert"></p>
           <button class="btn btn--primary" type="submit">Send request</button>
           <p id="boarding-status" class="form-status" role="status"></p>

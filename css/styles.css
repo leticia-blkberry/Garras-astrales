@@ -829,3 +829,23 @@ html[lang="es"] .hero-portal h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
 }
 html[lang="es"] .contact-side > h2 { font-size: 0.85rem; }
 @media (max-width: 300px) { .page-hero h1 { font-size: 1.7rem; } }
+
+.requirements { padding-bottom: 0; }
+.req-card {
+  max-width: 760px; margin: 0 auto; padding: 28px 32px; border-radius: var(--radius);
+  background: var(--espresso); color: var(--on-dark); box-shadow: var(--shadow); border-left: 6px solid var(--amber);
+}
+.req-card h2 { color: var(--cream); margin-bottom: 6px; }
+.req-card h2 .hl { color: var(--amber); }
+.req-card > p { margin: 0 0 16px; }
+.req-card .checks { margin: 0; }
+.req-card .checks strong { color: var(--cream); }
+.boarding-request { padding-top: 48px; }
+.consent { display: flex; align-items: flex-start; gap: 10px; }
+.consent input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--espresso); }
+.consent label { margin: 0; font-weight: 700; }
+
+.boarding-request.parallax-host { padding: 72px 0; margin-top: 48px; background: var(--espresso); }
+.boarding-request.parallax-host::before { background: linear-gradient(180deg, rgba(43, 36, 32, 0.3), rgba(43, 36, 32, 0.45)); }
+.request-bg { background: url("../assets/request-banner.jpg") center 35% / cover no-repeat; }
+.boarding-request .contact-card { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }

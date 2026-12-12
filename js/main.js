@@ -533,11 +533,12 @@
       else if (!dIn.value) problem = [dIn, "Please choose a drop-off date."];
       else if (!dOut.value) problem = [dOut, "Please choose a pick-up date."];
       else if (dOut.value < dIn.value) problem = [dOut, "The pick-up date needs to be after the drop-off date."];
+      else if (!document.getElementById("b-reqs").checked) problem = [document.getElementById("b-reqs"), "Please confirm your cat is flea-free and up to date on vaccines."];
       if (problem) { bError.textContent = problem[1]; problem[0].setAttribute("aria-invalid", "true"); problem[0].focus(); return; }
       bForm.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
       bForm.querySelector('[name="subject"]').value = "Boarding request: " + dIn.value + " to " + dOut.value;
       bForm.querySelector('[name="message"]').value =
-        "Boarding request\nDrop-off: " + dIn.value + "\nPick-up: " + dOut.value + "\nNumber of cats: " + cats.value +
+        "Boarding request\nDrop-off: " + dIn.value + "\nPick-up: " + dOut.value + "\nNumber of cats: " + cats.value + "\nFlea-free and vaccines up to date: confirmed" +
         "\nPhone: " + (document.getElementById("b-phone").value || "not given") +
         "\n\nAbout the cat(s):\n" + (document.getElementById("b-about").value || "(nothing added)");
       var btn = bForm.querySelector('[type="submit"]'); btn.disabled = true; bStatus.textContent = "Sending…";
