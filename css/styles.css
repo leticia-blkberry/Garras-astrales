@@ -904,4 +904,8 @@ body:has(.nf-hero) { min-height: 100vh; min-height: 100svh; display: flex; flex-
 body:has(.nf-hero) > main { flex: 1; display: flex; flex-direction: column; }
 .nf-hero { flex: 1; display: flex; align-items: center; }
 .nf-hero > .nf-inner { width: 100%; }
-.nf-code .nf-cat { width: clamp(84px, 17vw, 160px); height: clamp(84px, 17vw, 160px); margin: 0 4px; flex: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(233, 160, 72, 0.25); }
+.nf-emblem-wrap { display: grid; place-items: center; flex: none; width: clamp(96px, 20vw, 180px); aspect-ratio: 1; border-radius: 50%; background: var(--cream); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(233, 160, 72, 0.3); animation: nf-float 6s ease-in-out infinite; }
+.nf-emblem-wrap .nf-emblem { width: 78%; animation: none; filter: none; }
+.motion-paused .nf-emblem-wrap { animation: none; }
+@media (prefers-reduced-motion: reduce) { .nf-emblem-wrap { animation: none; } }
+.nf-inner .nf-cat { width: 96px; height: 96px; margin: 4px auto 18px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
