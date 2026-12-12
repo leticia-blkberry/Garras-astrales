@@ -842,7 +842,7 @@ html[lang="es"] .contact-side > h2 { font-size: 0.85rem; }
 .req-card .checks strong { color: var(--cream); }
 .boarding-request { padding-top: 48px; }
 .consent { display: flex; align-items: flex-start; gap: 10px; }
-.consent input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--espresso); }
+.consent input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: var(--espresso); }
 .consent label { margin: 0; font-weight: 700; }
 
 .boarding-request.parallax-host { padding: 72px 0; margin-top: 48px; background: var(--espresso); }
