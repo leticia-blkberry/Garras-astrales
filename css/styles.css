@@ -495,9 +495,9 @@ h1 .hl, h2 .hl { color: var(--amber-title); }
 
 .footer-grid {
   display: grid; gap: 40px 32px; align-items: start;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
 }
-.footer-brand p { margin: 0 0 16px; color: var(--muted); max-width: 36ch; }
+.footer-brand p { margin: 0 0 16px; color: var(--muted); max-width: 52ch; }
 .footer-logo { width: 170px; height: auto; margin-bottom: 14px; }
 .footer-social {
   display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
@@ -899,3 +899,4 @@ html[lang="es"] .contact-side > h2 { font-size: 0.85rem; }
 .stepper-body { min-width: 0; }
 @media (max-width: 420px) { .stepper-panel { flex-direction: column; align-items: flex-start; gap: 12px; } .stepper-icon { width: 72px; height: 72px; } }
 @media (max-width: 300px) { .help-banner #help-title { font-size: 1.45rem; } }
+@media (min-width: 601px) and (max-width: 700px) { .footer-brand .footer-logo { width: 130px; } }

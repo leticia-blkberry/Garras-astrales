@@ -495,6 +495,7 @@
           else m.addedNodes.forEach(function (n) { if (n.nodeType === 1 || n.nodeType === 3) swapWords(n.nodeType === 3 ? n.parentNode || document.body : n); });
         });
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      document.querySelectorAll("[data-es]").forEach(function (el) { el.innerHTML = el.getAttribute("data-es"); el.setAttribute("translate", "no"); });
       document.querySelectorAll(".site-nav a, .site-footer a, .site-footer h2").forEach(function (el) {
         var t = el.textContent.trim();
         if (fixed[t] && el.children.length === 0) { el.textContent = fixed[t]; el.setAttribute("translate", "no"); }
