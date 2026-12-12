@@ -474,7 +474,26 @@
       var fixed = { "Home": "Inicio", "Adopt": "Adoptar", "Get Involved": "Participa", "Get involved": "Participa",
         "About": "Nosotros", "About us": "Nosotros", "Contact": "Contacto", "Donate": "Donar", "Explore": "Explora",
         "Get in touch": "Contáctanos", "Adoptable cats": "Gatos en adopción", "How adoption works": "Cómo funciona la adopción",
-        "Foster a cat": "Sé hogar temporal", "Volunteer": "Voluntariado", "Credits": "Créditos", "Contact us": "Contáctanos" };
+        "Foster a cat": "Sé hogar temporal", "Volunteer": "Voluntariado", "Credits": "Créditos", "Contact us": "Contáctanos",
+        "Cat boarding": "Hospedaje para gatos" };
+      document.querySelectorAll("#topic option").forEach(function (o) { if (o.textContent === "Cat boarding") { o.textContent = "Hospedaje para gatos"; o.setAttribute("translate", "no"); } });
+      var swapWords = function (root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (/embarque/i.test(node.nodeValue)) {
+            node.nodeValue = node.nodeValue.replace(/\b(E|e)mbarques?\b/g, function (m, first) {
+              return (first === "E" ? "H" : "h") + "ospedaje" + (/s$/.test(m) ? "s" : "");
+            });
+          }
+        }
+      };
+      new MutationObserver(function (list) {
+        list.forEach(function (m) {
+          if (m.type === "characterData") { if (/embarque/i.test(m.target.nodeValue)) swapWords(m.target.parentNode || document.body); }
+          else m.addedNodes.forEach(function (n) { if (n.nodeType === 1 || n.nodeType === 3) swapWords(n.nodeType === 3 ? n.parentNode || document.body : n); });
+        });
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
       document.querySelectorAll(".site-nav a, .site-footer a, .site-footer h2").forEach(function (el) {
         var t = el.textContent.trim();
         if (fixed[t] && el.children.length === 0) { el.textContent = fixed[t]; el.setAttribute("translate", "no"); }
