@@ -995,3 +995,6 @@ body:has(.nf-hero) > main { flex: 1; display: flex; flex-direction: column; }
 .footer-peek:focus-visible { outline: 3px solid var(--espresso); outline-offset: 2px; }
 @keyframes peek-blink { 40% { transform: scaleY(0.1); } }
 @media (prefers-reduced-motion: reduce) { .footer-peek svg { transition: none; } .footer-peek:hover .peek-eye { animation: none; } }
+@media (max-width: 340px) { html[lang="es"] .hero-portal h1 { font-size: 1.5rem; } }
+@media (max-width: 300px) { html[lang="es"] .page-hero h1 { font-size: 1.5rem; } html[lang="es"] .help-banner #help-title { font-size: 1.3rem; } }
+@media (max-width: 290px) { html[lang="es"] .hero-portal h1 { font-size: 1.32rem; } }
