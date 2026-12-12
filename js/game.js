@@ -128,37 +128,68 @@
     ctx.restore();
   }
 
+  var SKINS = {
+    orange: { body: C.amber, line: C.deep, patch: C.cream, chest: null, eye: C.deep, pupil: null, nose: C.deep, whisker: C.deep, tailTip: null },
+    tuxedo: { body: "#1f1a19", line: "#d8cdc5", patch: "#fbf8f5", chest: "#fbf8f5", eye: "#e9c048", pupil: "#1f1a19", nose: "#e3a1a1", whisker: "#d8cdc5", tailTip: "#fbf8f5" }
+  };
+  var skin = "orange";
+  try { if (SKINS[localStorage.getItem("ga-star-cat")]) skin = localStorage.getItem("ga-star-cat"); } catch (e) {}
+
   function drawCat(u) {
+    var P = SKINS[skin];
     var x = cat.x, y = cat.y + Math.sin(cat.bob) * 1.5, f = cat.face;
     ctx.save(); ctx.translate(x, y); ctx.scale(u * f, u);
     if (hurt > 0 && Math.floor(hurt * 12) % 2) ctx.globalAlpha = 0.45;
-    ctx.lineWidth = 2.5; ctx.strokeStyle = C.deep; ctx.lineJoin = "round"; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(-22, -6); ctx.quadraticCurveTo(-46, -10 + Math.sin(cat.bob * 0.5) * 6, -40, -36);
-    ctx.lineWidth = 7; ctx.strokeStyle = C.deep; ctx.stroke();
-    ctx.lineWidth = 4; ctx.strokeStyle = C.amber; ctx.stroke();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = C.deep;
-    ctx.beginPath(); ctx.ellipse(0, -10, 26, 16, 0, 0, Math.PI * 2); ctx.fillStyle = C.amber; ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.cream;
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    var tailEndY = -36, tailCtrlY = -10 + Math.sin(cat.bob * 0.5) * 6;
+    ctx.beginPath(); ctx.moveTo(-22, -6); ctx.quadraticCurveTo(-46, tailCtrlY, -40, tailEndY);
+    ctx.lineWidth = 7; ctx.strokeStyle = P.line; ctx.stroke();
+    ctx.lineWidth = 4; ctx.strokeStyle = P.body; ctx.stroke();
+    if (P.tailTip) { ctx.beginPath(); ctx.arc(-40, tailEndY, 3, 0, Math.PI * 2); ctx.fillStyle = P.tailTip; ctx.fill(); }
+    ctx.lineWidth = 2.5; ctx.strokeStyle = P.line;
+    ctx.beginPath(); ctx.ellipse(0, -10, 26, 16, 0, 0, Math.PI * 2); ctx.fillStyle = P.body; ctx.fill(); ctx.stroke();
+    if (P.chest) {
+      ctx.save(); ctx.beginPath(); ctx.ellipse(0, -10, 24.8, 14.8, 0, 0, Math.PI * 2); ctx.clip();
+      ctx.beginPath(); ctx.ellipse(16, -4, 12, 13, 0, 0, Math.PI * 2); ctx.fillStyle = P.chest; ctx.fill(); ctx.restore();
+    }
+    ctx.fillStyle = P.patch;
     ctx.beginPath(); ctx.ellipse(-12, 4, 6, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(12, 4, 6, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.amber;
+    ctx.fillStyle = P.body;
     ctx.beginPath(); ctx.moveTo(14, -36); ctx.lineTo(18, -54); ctx.lineTo(28, -40); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(32, -40); ctx.lineTo(42, -54); ctx.lineTo(44, -34); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(30, -28, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.cream; ctx.beginPath(); ctx.ellipse(33, -22, 8, 6, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = C.deep;
+    ctx.fillStyle = P.patch; ctx.beginPath(); ctx.ellipse(33, -22, 8, 6, 0, 0, Math.PI * 2); ctx.fill();
     if (hurt > 0) {
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2; ctx.strokeStyle = P.eye;
       ctx.beginPath(); ctx.moveTo(23, -34); ctx.lineTo(29, -30); ctx.moveTo(29, -34); ctx.lineTo(23, -30); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(34, -34); ctx.lineTo(40, -30); ctx.moveTo(40, -34); ctx.lineTo(34, -30); ctx.stroke();
     } else {
-      ctx.beginPath(); ctx.ellipse(26, -32, 2.2, 3.2, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(37, -32, 2.2, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = P.eye;
+      ctx.beginPath(); ctx.ellipse(26, -32, P.pupil ? 3 : 2.2, P.pupil ? 3.6 : 3.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(37, -32, P.pupil ? 3 : 2.2, P.pupil ? 3.6 : 3.2, 0, 0, Math.PI * 2); ctx.fill();
+      if (P.pupil) {
+        ctx.fillStyle = P.pupil;
+        ctx.beginPath(); ctx.ellipse(26.5, -32, 1, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(37.5, -32, 1, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+      }
     }
+    ctx.fillStyle = P.nose;
     ctx.beginPath(); ctx.moveTo(30, -25); ctx.lineTo(34, -25); ctx.lineTo(32, -22); ctx.closePath(); ctx.fill();
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.2; ctx.strokeStyle = P.whisker;
     ctx.beginPath(); ctx.moveTo(38, -23); ctx.lineTo(50, -25); ctx.moveTo(38, -21); ctx.lineTo(50, -20); ctx.moveTo(26, -23); ctx.lineTo(16, -25); ctx.stroke();
     ctx.restore();
+  }
+
+  var picker = document.querySelectorAll('input[name="g-cat"]');
+  for (var pi = 0; pi < picker.length; pi++) {
+    picker[pi].checked = picker[pi].value === skin;
+    picker[pi].addEventListener("change", function () {
+      if (!this.checked) return;
+      skin = this.value;
+      try { localStorage.setItem("ga-star-cat", skin); } catch (e) {}
+      if (state !== "playing") draw(performance.now());
+    });
   }
 
   function draw(t) {
