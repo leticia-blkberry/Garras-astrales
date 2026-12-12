@@ -313,7 +313,7 @@
       if (rest.length) others.innerHTML = rest.map(catCard).join("");
       else document.getElementById("other-cats-section").hidden = true;
     } else {
-      document.title = "Cat not found | Garras Astrales Collective";
+      document.title = "Cat Not Found | Garras Astrales Collective";
       profile.innerHTML =
         '<div class="cat-profile-body"><h1>We Couldn\'t Find <span class="hl">That Cat</span></h1>' +
         '<p class="lead">They may have found their forever home already! Here are the cats still looking.</p></div>';
