@@ -474,8 +474,8 @@
       var fixed = { "Home": "Inicio", "Adopt": "Adoptar", "Get Involved": "Participa", "Get involved": "Participa",
         "About": "Nosotros", "About us": "Nosotros", "Contact": "Contacto", "Donate": "Donar", "Explore": "Explora",
         "Get in touch": "Contáctanos", "Adoptable cats": "Gatos en adopción", "How adoption works": "Cómo funciona la adopción",
-        "Foster a cat": "Sé hogar temporal", "Volunteer": "Voluntariado", "Credits": "Créditos", "Contact us": "Contáctanos",
-        "Cat boarding": "Hospedaje para gatos" };
+        "Foster a cat": "Sé hogar temporal", "Volunteer": "Voluntariado", "Credits": "Créditos", "Contact us": "Contáctanos", "Contact Us": "Contáctanos",
+        "Cat boarding": "Hospedaje para gatos", "Boarding": "Hospedaje" };
       document.querySelectorAll("#topic option").forEach(function (o) { if (o.textContent === "Cat boarding") { o.textContent = "Hospedaje para gatos"; o.setAttribute("translate", "no"); } });
       var swapWords = function (root) {
         var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -549,5 +549,47 @@
         .finally(function () { btn.disabled = false; });
     });
   }
+
+  document.querySelectorAll(".stepper").forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll(".stepper-tab"));
+    var panels = [].slice.call(box.querySelectorAll(".stepper-panel"));
+    var prev = box.querySelector(".stepper-prev"), next = box.querySelector(".stepper-next");
+    var nav = box.querySelector(".stepper-nav");
+    box.classList.add("stepper-js");
+    nav.setAttribute("role", "tablist");
+    nav.querySelectorAll("li").forEach(function (li) { li.setAttribute("role", "presentation"); });
+    tabs.forEach(function (t) { t.setAttribute("role", "tab"); });
+    panels.forEach(function (p) { p.setAttribute("role", "tabpanel"); p.setAttribute("tabindex", "0"); });
+    var show = function (i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle("done", j < i);
+        panels[j].hidden = !on;
+        panels[j].classList.toggle("is-active", on);
+      });
+      nav.style.setProperty("--progress", i / (tabs.length - 1));
+      prev.disabled = i === 0;
+      next.disabled = i === tabs.length - 1;
+      next.textContent = i === tabs.length - 1 ? "All set!" : "Next step";
+      if (focus) tabs[i].focus();
+    };
+    var current = function () { return tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; }); };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = tabs.length, i2 = null;
+        if (k === "ArrowRight" || k === "ArrowDown") i2 = (i + 1) % n;
+        else if (k === "ArrowLeft" || k === "ArrowUp") i2 = (i - 1 + n) % n;
+        else if (k === "Home") i2 = 0;
+        else if (k === "End") i2 = n - 1;
+        if (i2 !== null) { e.preventDefault(); show(i2, true); }
+      });
+    });
+    prev.addEventListener("click", function () { show(Math.max(0, current() - 1), false); });
+    next.addEventListener("click", function () { show(Math.min(tabs.length - 1, current() + 1), false); });
+    show(0, false);
+  });
 
 })();

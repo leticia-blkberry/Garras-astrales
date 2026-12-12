@@ -31,11 +31,12 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="adopt.html">Adopt</a></li>
           <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="boarding.html" aria-current="page">Boarding</a></li>
         </ul>
         <a class="brand" translate="no" href="index.html"><img src="assets/logo-garras-astrales.png" alt="Garras Astrales Collective — home" width="701" height="546"></a>
         <ul class="nav-right">
           <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
           <li><a class="btn btn--primary" href="get-involved.html#donate">Donate</a></li>
         </ul>
       </nav>
@@ -74,12 +75,41 @@
       <div class="container grid grid--2">
         <div>
           <h2 id="how-boarding-works">How boarding <span class="hl">works</span></h2>
-          <ol class="steps">
-            <li><strong>Send a request.</strong> Tell us your dates and a little about your cat using the form below.</li>
-            <li><strong>We confirm.</strong> We&rsquo;ll check availability, answer your questions and confirm the rate for your stay.</li>
-            <li><strong>Drop-off.</strong> Bring your cat with their food and anything that helps them feel at home.</li>
-            <li><strong>Pick-up.</strong> Collect a relaxed, well-cared-for cat when you&rsquo;re back.</li>
+          <div class="stepper">
+          <ol class="stepper-nav" aria-label="Boarding steps">
+            <li><button class="stepper-tab" type="button" id="st-1" aria-controls="sp-1"><span class="stepper-num">1</span><span class="stepper-label">Request</span></button></li>
+            <li><button class="stepper-tab" type="button" id="st-2" aria-controls="sp-2"><span class="stepper-num">2</span><span class="stepper-label">Confirm</span></button></li>
+            <li><button class="stepper-tab" type="button" id="st-3" aria-controls="sp-3"><span class="stepper-num">3</span><span class="stepper-label">Drop-off</span></button></li>
+            <li><button class="stepper-tab" type="button" id="st-4" aria-controls="sp-4"><span class="stepper-num">4</span><span class="stepper-label">Pick-up</span></button></li>
           </ol>
+          <div class="stepper-panels">
+            <div class="stepper-panel" id="sp-1" aria-labelledby="st-1">
+              <p class="stepper-kicker">Step 1 of 4</p>
+              <h3>Send a request</h3>
+              <p>Fill in the form below with your dates, how many cats will stay, and anything we should know about them. It only takes a minute.</p>
+              <p class="stepper-link"><a href="#request">Go to the form</a></p>
+            </div>
+            <div class="stepper-panel" id="sp-2" aria-labelledby="st-2">
+              <p class="stepper-kicker">Step 2 of 4</p>
+              <h3>We confirm</h3>
+              <p>We&rsquo;ll check availability, answer your questions and confirm the rate for your stay before anything is booked.</p>
+            </div>
+            <div class="stepper-panel" id="sp-3" aria-labelledby="st-3">
+              <p class="stepper-kicker">Step 3 of 4</p>
+              <h3>Drop-off</h3>
+              <p>Bring your cat in a secure carrier with their food, any medication and their vaccination records. We&rsquo;ll go over their routine together.</p>
+            </div>
+            <div class="stepper-panel" id="sp-4" aria-labelledby="st-4">
+              <p class="stepper-kicker">Step 4 of 4</p>
+              <h3>Pick-up</h3>
+              <p>Collect a relaxed, well-cared-for cat when you&rsquo;re back, and hear all about their stay.</p>
+            </div>
+          </div>
+          <div class="stepper-controls">
+            <button type="button" class="btn btn--ghost stepper-prev">Back</button>
+            <button type="button" class="btn btn--primary stepper-next">Next step</button>
+          </div>
+          </div>
         </div>
         <div class="card">
           <h3>What to bring</h3>

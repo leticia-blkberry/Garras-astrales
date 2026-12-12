@@ -849,3 +849,46 @@ html[lang="es"] .contact-side > h2 { font-size: 0.85rem; }
 .boarding-request.parallax-host::before { background: linear-gradient(180deg, rgba(43, 36, 32, 0.3), rgba(43, 36, 32, 0.45)); }
 .request-bg { background: url("../assets/request-banner.jpg") center 35% / cover no-repeat; }
 .boarding-request .contact-card { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+
+.requirements + .boarding-request.parallax-host { margin-top: 28px; padding-top: 48px; }
+.stepper { margin-top: 8px; }
+.stepper-nav { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.stepper-nav::before, .stepper-nav::after {
+  content: ""; position: absolute; top: 21px; left: 12.5%; height: 3px; border-radius: 3px; background: var(--line);
+}
+.stepper-nav::before { right: 12.5%; }
+.stepper-nav::after { width: calc(75% * var(--progress, 0)); background: var(--amber-deep); transition: width 0.4s ease; }
+.stepper-nav li { position: relative; z-index: 1; display: flex; justify-content: center; }
+.stepper-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 2px; min-width: 0;
+  background: none; border: 0; cursor: pointer; font: inherit; color: var(--muted); font-weight: 700; font-size: 0.85rem;
+}
+.stepper-num {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--paper); color: var(--espresso); border: 2px solid var(--line); font-weight: 800; font-size: 1.05rem;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.stepper-tab.done .stepper-num { background: var(--amber); border-color: var(--amber); }
+.stepper-tab[aria-selected="true"] { color: var(--espresso); }
+.stepper-tab[aria-selected="true"] .stepper-num { background: var(--espresso); border-color: var(--espresso); color: var(--amber); transform: scale(1.08); }
+.stepper-tab:hover .stepper-num { border-color: var(--espresso); }
+.stepper-tab:focus-visible { outline: none; }
+.stepper-tab:focus-visible .stepper-num { outline: 3px solid var(--espresso); outline-offset: 3px; }
+.stepper-label { text-align: center; line-height: 1.25; }
+.stepper-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+.stepper-panel + .stepper-panel { margin-top: 12px; }
+.stepper-js .stepper-panel + .stepper-panel { margin-top: 0; }
+.stepper-js .stepper-panel.is-active { animation: stepper-in 0.35s ease both; }
+@keyframes stepper-in { from { opacity: 0; transform: translateY(8px); } }
+.stepper-kicker { margin: 0 0 4px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber-text); }
+.stepper-panel h3 { margin: 0 0 6px; }
+.stepper-panel p { margin: 0; }
+.stepper-panel .stepper-link { margin-top: 10px; }
+.stepper-link a { display: inline-block; padding: 3px 0; font-weight: 700; }
+.stepper-controls { display: none; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.stepper-js .stepper-controls { display: flex; }
+.stepper-controls .btn[disabled] { opacity: 0.45; cursor: default; transform: none; }
+@media (prefers-reduced-motion: reduce) { .stepper-js .stepper-panel.is-active { animation: none; } .stepper-nav::after, .stepper-num { transition: none; } }
+@media (max-width: 880px) {
+  .site-nav { background: transparent; border: 0; box-shadow: none; }
+}
