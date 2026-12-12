@@ -315,7 +315,7 @@
     } else {
       document.title = "Cat not found | Garras Astrales Collective";
       profile.innerHTML =
-        '<div class="cat-profile-body"><h1>We couldn\'t find <span class="hl">that cat</span></h1>' +
+        '<div class="cat-profile-body"><h1>We Couldn\'t Find <span class="hl">That Cat</span></h1>' +
         '<p class="lead">They may have found their forever home already! Here are the cats still looking.</p></div>';
       others.innerHTML = cats.map(catCard).join("");
     }
@@ -475,7 +475,8 @@
         "About": "Nosotros", "About us": "Nosotros", "Contact": "Contacto", "Donate": "Donar", "Explore": "Explora",
         "Get in touch": "Contáctanos", "Adoptable cats": "Gatos en adopción", "How adoption works": "Cómo funciona la adopción",
         "Foster a cat": "Sé hogar temporal", "Volunteer": "Voluntariado", "Credits": "Créditos", "Contact us": "Contáctanos", "Contact Us": "Contáctanos",
-        "Cat boarding": "Hospedaje para gatos", "Boarding": "Hospedaje" };
+        "Cat boarding": "Hospedaje para gatos", "Cat Boarding": "Hospedaje para gatos", "Boarding": "Hospedaje",
+        "Get in Touch": "Contáctanos", "Adoptable Cats": "Gatos en adopción", "How Adoption Works": "Cómo funciona la adopción", "Foster a Cat": "Sé hogar temporal" };
       document.querySelectorAll("#topic option").forEach(function (o) { if (o.textContent === "Cat boarding") { o.textContent = "Hospedaje para gatos"; o.setAttribute("translate", "no"); } });
       var swapWords = function (root) {
         var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);

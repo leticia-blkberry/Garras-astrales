@@ -196,7 +196,7 @@ html { scroll-padding-top: 120px; }
   background: radial-gradient(ellipse at 75% 15%, rgba(74, 61, 55, 0.84), rgba(43, 36, 32, 0.93) 65%);
 }
 .hero-portal .stars { z-index: 0; }
-.hero-portal h1 { color: var(--cream); font-size: clamp(1.9rem, 3.9vw, 3.1rem); text-wrap: balance; }
+.hero-portal h1 { color: var(--cream); font-size: clamp(1.9rem, 3.6vw, 2.85rem); text-wrap: balance; }
 .hero-portal .lead { color: var(--on-dark); }
 .hero-portal .eyebrow { color: var(--amber); letter-spacing: 0.16em; text-wrap: balance; }
 .hero-portal .btn--ghost { color: var(--cream); }
@@ -898,3 +898,4 @@ html[lang="es"] .contact-side > h2 { font-size: 0.85rem; }
 .stepper-icon { flex: none; width: 84px; height: 84px; margin: 0; }
 .stepper-body { min-width: 0; }
 @media (max-width: 420px) { .stepper-panel { flex-direction: column; align-items: flex-start; gap: 12px; } .stepper-icon { width: 72px; height: 72px; } }
+@media (max-width: 300px) { .help-banner #help-title { font-size: 1.45rem; } }
