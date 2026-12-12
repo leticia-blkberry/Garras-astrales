@@ -10,13 +10,13 @@ function respond($ok, $message, $wantsJson) {
         header('Content-Type: application/json');
         echo json_encode(['ok' => $ok, 'message' => $message]);
     } else {
-        header('Location: contact.html?' . ($ok ? 'sent=1' : 'error=1'));
+        header('Location: contact?' . ($ok ? 'sent=1' : 'error=1'));
     }
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: contact.html');
+    header('Location: contact');
     exit;
 }
 

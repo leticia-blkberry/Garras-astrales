@@ -211,7 +211,7 @@
     return (cat.slug || cat.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
-  function catUrl(cat) { return "cat.html?c=" + encodeURIComponent(slugOf(cat)); }
+  function catUrl(cat) { return "cat?c=" + encodeURIComponent(slugOf(cat)); }
   function catPhoto(cat) {
 
     return cat.photo
@@ -226,7 +226,7 @@
     return tags;
   }
   function catMeta(cat) { return [cat.sex, cat.ageLabel, cat.coat].filter(Boolean).map(esc).join(" · "); }
-  function meetUrl(cat) { return "contact.html?subject=" + encodeURIComponent("Adoption inquiry: " + cat.name); }
+  function meetUrl(cat) { return "contact?subject=" + encodeURIComponent("Adoption inquiry: " + cat.name); }
   function firstName(cat) { return esc(cat.name.split(" ")[0]); }
 
   function catCard(cat) {
@@ -305,7 +305,7 @@
         (cat.pair ? "<p>" + esc(cat.pair) + "</p>" : "") + "</div>" +
         '<div class="btn-row">' +
         '<a class="btn btn--primary" href="' + meetUrl(cat) + '">Meet ' + firstName(cat) + "</a>" +
-        '<a class="btn btn--ghost" href="adopt.html">See all cats</a>' +
+        '<a class="btn btn--ghost" href="adopt">See all cats</a>' +
         "</div></div>";
 
       var rest = cats.filter(function (c) { return c !== cat; });
