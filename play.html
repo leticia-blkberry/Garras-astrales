@@ -66,6 +66,14 @@
           <div class="game-overlay" id="g-overlay">
             <p class="game-overlay-title" id="g-title">Ready?</p>
             <p class="game-overlay-text" id="g-text">Use the arrow keys, or drag on the screen, to move the cat.</p>
+            <form class="game-save" id="g-save" hidden novalidate>
+              <label for="g-name">Your name for the top scores</label>
+              <div class="game-save-row">
+                <input id="g-name" name="name" type="text" maxlength="16" autocomplete="nickname" required>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+              <p class="game-save-msg" id="g-save-msg" role="status"></p>
+            </form>
             <button class="btn btn--primary" type="button" id="g-start">Play</button>
           </div>
         </div>
@@ -74,6 +82,10 @@
           <button class="btn btn--ghost" type="button" id="g-pause" disabled>Pause</button>
           <button class="game-btn" type="button" id="g-right" aria-label="Move right"><span aria-hidden="true">&#9654;</span></button>
         </div>
+        <section class="leaderboard" aria-labelledby="lb-title">
+          <h2 id="lb-title">Top <span class="hl">Cats</span></h2>
+          <ol class="leaderboard-list" id="g-board"></ol>
+        </section>
         <p class="game-keys">Keyboard: arrow keys or A and D to move, P to pause.</p>
         <p class="sr-only" id="g-live" aria-live="polite"></p>
         <p class="game-back"><a href="./">Back to Garras Astrales</a></p>

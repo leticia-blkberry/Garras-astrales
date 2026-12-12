@@ -11,6 +11,11 @@
   var bestEl = document.getElementById("g-best");
   var livesEl = document.getElementById("g-lives");
   var live = document.getElementById("g-live");
+  var saveForm = document.getElementById("g-save");
+  var nameInput = document.getElementById("g-name");
+  var saveMsg = document.getElementById("g-save-msg");
+  var boardEl = document.getElementById("g-board");
+  var board = [], playTime = 0, saved = false;
 
   var C = { espresso: "#3d3431", deep: "#2b2420", amber: "#e9a048", amberDeep: "#e08f28", cream: "#f8f1ec", soft: "#f6dcb4", green: "#6f9a4a", greenDark: "#4c6e31", fish: "#9cc3d5" };
   var W = 0, H = 0, dpr = 1;
@@ -39,7 +44,7 @@
 
   function reset() {
     cat = { x: W / 2, y: H - 34, vx: 0, face: 1, bob: 0 };
-    items = []; score = 0; lives = 3; speed = 1; spawnIn = 0.4; hurt = 0;
+    items = []; score = 0; lives = 3; speed = 1; spawnIn = 0.4; hurt = 0; playTime = 0; saved = false;
     updateHud();
   }
 
@@ -76,6 +81,7 @@
     if (Math.abs(cat.vx) > 10) cat.face = cat.vx > 0 ? 1 : -1;
     cat.bob += dt * (Math.abs(cat.vx) > 10 ? 14 : 3);
 
+    playTime += dt;
     spawnIn -= dt;
     if (spawnIn <= 0) { spawn(); spawnIn = Math.max(0.28, 0.9 / speed) * (0.7 + Math.random() * 0.6); }
     speed = Math.min(3, speed + dt * 0.02);
@@ -228,6 +234,7 @@
 
   function showOverlay(title, text, btn) {
     titleEl.textContent = title; textEl.textContent = text; startBtn.textContent = btn;
+    saveForm.hidden = true;
     overlay.hidden = false; startBtn.focus({ preventScroll: true });
   }
 
@@ -261,7 +268,70 @@
     var msg = "You caught " + score + " point" + (score === 1 ? "" : "s") + " of stardust." + (isBest ? " New best!" : "");
     live.textContent = "Game over. " + msg;
     showOverlay("Eek, a cucumber!", msg, "Play again");
+    if (qualifies(score)) {
+      textEl.textContent = msg + " That makes the top 3!";
+      saveMsg.textContent = "";
+      try { nameInput.value = localStorage.getItem("ga-star-name") || ""; } catch (e) {}
+      saveForm.hidden = false;
+      nameInput.focus({ preventScroll: true });
+    }
   }
+
+  function qualifies(n) {
+    return n > 0 && !saved && (board.length < 3 || n > board[board.length - 1].score);
+  }
+
+  function renderBoard() {
+    boardEl.innerHTML = "";
+    for (var i = 0; i < 3; i++) {
+      var li = document.createElement("li");
+      var name = document.createElement("span"); name.className = "leaderboard-name";
+      var pts = document.createElement("span"); pts.className = "leaderboard-score";
+      if (board[i]) { name.textContent = board[i].name; pts.textContent = board[i].score + (board[i].score === 1 ? " point" : " points"); }
+      else { li.className = "is-empty"; name.textContent = "Open spot"; pts.textContent = "\u2014"; }
+      li.appendChild(name); li.appendChild(pts); boardEl.appendChild(li);
+    }
+  }
+
+  function localBoard() {
+    try { var b = JSON.parse(localStorage.getItem("ga-star-board") || "[]"); return Array.isArray(b) ? b : []; } catch (e) { return []; }
+  }
+  function storeLocal(entry) {
+    var b = localBoard().concat([entry]).sort(function (x, y) { return y.score - x.score; }).slice(0, 3);
+    try { localStorage.setItem("ga-star-board", JSON.stringify(b)); } catch (e) {}
+    return b;
+  }
+  var useServer = true;
+  function loadBoard() {
+    fetch("scores.php", { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { if (!d || !Array.isArray(d.scores)) throw 0; board = d.scores; renderBoard(); })
+      .catch(function () { useServer = false; board = localBoard(); renderBoard(); });
+  }
+
+  saveForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = nameInput.value.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 16);
+    if (!name) { saveMsg.textContent = "Please enter a name."; nameInput.focus(); return; }
+    try { localStorage.setItem("ga-star-name", name); } catch (e2) {}
+    var entry = { name: name, score: score };
+    var done = function (list) {
+      saved = true; board = list; renderBoard(); saveMsg.textContent = "";
+      saveForm.hidden = true;
+      textEl.textContent = "Saved! " + name + " is on the board.";
+      live.textContent = name + " saved to the top scores.";
+      startBtn.focus({ preventScroll: true });
+    };
+    if (!useServer) { done(storeLocal(entry)); return; }
+    saveMsg.textContent = "Saving\u2026";
+    fetch("scores.php", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ name: name, score: score, seconds: Math.round(playTime) }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && Array.isArray(res.d.scores)) done(res.d.scores);
+        else saveMsg.textContent = (res.d && res.d.message) || "That score could not be saved.";
+      })
+      .catch(function () { saveMsg.textContent = "Scores are unavailable right now. Please try again."; });
+  });
 
   startBtn.addEventListener("click", start);
   pauseBtn.addEventListener("click", function () { state === "playing" ? pause() : state === "paused" && resume(); });
@@ -296,6 +366,8 @@
   window.addEventListener("blur", pause);
   window.addEventListener("resize", resize);
 
+  renderBoard();
+  loadBoard();
   resize();
   reset();
   draw(0);
