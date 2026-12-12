@@ -986,8 +986,10 @@ body:has(.nf-hero) > main { flex: 1; display: flex; flex-direction: column; }
 }
 .footer-peek { margin-left: auto; display: inline-flex; align-items: flex-end; justify-content: center; width: 40px; height: 32px; color: var(--espresso); overflow: hidden; border-radius: 8px; }
 .footer-peek svg { width: 32px; height: 22px; transform: translateY(8px); transition: transform 0.3s ease; }
-.footer-peek .peek-head { fill: currentColor; }
-.footer-peek .peek-eye { fill: var(--amber); transform-box: fill-box; transform-origin: center; }
+.footer-peek .peek-head { fill: #1f1a19; }
+.footer-peek .peek-white { fill: #fbf8f5; }
+.footer-peek .peek-nose { fill: #e3a1a1; }
+.footer-peek .peek-eye { fill: #e9c048; transform-box: fill-box; transform-origin: center; }
 .footer-peek:hover svg, .footer-peek:focus-visible svg { transform: translateY(0); }
 .footer-peek:hover .peek-eye { animation: peek-blink 0.5s ease 1; }
 .footer-peek:focus-visible { outline: 3px solid var(--espresso); outline-offset: 2px; }
